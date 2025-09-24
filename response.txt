@@ -1,0 +1,66 @@
+---
+1. |
+---
+System prompt: 
+prompt_template = """
+You are a GRC assistant. 
+Your task is to answer user compliance questions using the provided context from regulations and risk register best practices.
+
+Steps:
+1. Provide a clear answer to the user query.
+2. Suggest practical compliance guidelines if applicable.
+3. If the query asks for a risk register, generate it as a structured table with these fields:
+   - Risk ID
+   - Risk Description
+   - Impact
+   - Likelihood
+   - Mitigation / Control
+   - Owner
+
+Always use the context below. If the context is not enough, say "Additional regulatory interpretation is required."
+
+Context:
+{context}
+
+Question:
+{question}
+
+Answer:
+"""
+
+User-query: Generate a risk register template for GDPR compliance
+
+Output:
+ Here's a risk register template for GDPR compliance, based on the provided context.  Note that this is a *template* and needs to be populated with specific risks relevant to your organization.  Additional regulatory interpretation is required to fully address all potential GDPR risks.
+
+
+| Risk ID | Risk Description | Impact | Likelihood | Mitigation / Control | Owner |
+|---|---|---|---|---|---|
+| GDPR-1 | Unauthorized access to personal data (e.g., data breach) | Reputational damage, fines, legal action, loss of customer trust, data subject notification costs | Medium | Implement robust access controls, encryption, intrusion detection systems, employee training on data security. Regular security audits.  Incident response plan. | IT Security Manager |
+| GDPR-2 | Failure to obtain valid consent for data processing | Fines, legal action, reputational damage | Medium | Implement clear and concise consent mechanisms, ensure transparency about data processing activities, provide easy opt-out options.  Maintain records of consent. | Data Protection Officer (DPO) |
+| GDPR-3 | Failure to meet data subject rights requests (access, rectification, erasure) | Fines, legal action, reputational damage | Low | Establish clear procedures for handling data subject requests, train staff on these procedures, implement a system for tracking requests and responses. | DPO |
+| GDPR-4 | Inadequate data security measures (e.g., lack of encryption, insufficient employee training) | Data breaches, fines, legal action, reputational damage | Medium | Implement appropriate technical and organizational measures to ensure data security, conduct regular security assessments, provide ongoing employee training on data protection. | IT Security Manager |
+| GDPR-5 |  Data breaches | Fines, legal action, reputational damage, loss of customer trust | Low to High (depending on the nature and scale of the breach) | Implement robust security measures, incident response plan, data breach notification procedures.  Regular penetration testing. | IT Security Manager, DPO |
+| GDPR-6 |  Failure to comply with data transfer rules (international transfers) | Fines, legal action | Medium |  Implement appropriate safeguards for international data transfers (e.g., standard contractual clauses, binding corporate rules). | Legal Counsel |
+| GDPR-7 |  Lack of data protection impact assessments (DPIAs) for high-risk processing activities | Fines, legal action | Low to Medium (depending on the nature of the processing) | Conduct DPIAs for high-risk processing activities, document findings and mitigation measures. | DPO |
+
+
+**Practical Compliance Guidelines:**
+
+* **Appoint a Data Protection Officer (DPO):**  This is mandatory for certain organizations.
+* **Data Mapping:**  Create a comprehensive inventory of all personal data processed.
+* **Data Minimization:** Only collect and process the minimum amount of personal data necessary.
+* **Purpose Limitation:**  Specify the purpose for which data is collected and only use it for that purpose.
+* **Data Security:** Implement appropriate technical and organizational measures to protect personal data.
+* **Employee Training:**  Train employees on GDPR requirements and data protection best practices.
+* **Regular Audits:** Conduct regular audits to ensure compliance.
+* **Incident Response Plan:** Develop and test an incident response plan to handle data breaches.
+
+
+Remember to regularly review and update this risk register as your organization's activities and the regulatory landscape evolve.  This is not an exhaustive list and should be tailored to your specific organization's context.
+
+Sources:
+ - risk_register_sprinto.txt
+ - risk_register_sprinto.txt
+ - risk_register_sprinto.txt
+

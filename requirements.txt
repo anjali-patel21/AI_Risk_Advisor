@@ -1,0 +1,16 @@
+langchain
+langchain-google-genai
+chromadb
+sentence-transformers
+google-generativeai
+pypdf
+python-dotenv
+pdfplumber
+pdf2image
+pytesseract
+pillow
+beautifulsoup4
+requests
+scikit-learn
+langchain_chromadb
+langchain_huggingface
