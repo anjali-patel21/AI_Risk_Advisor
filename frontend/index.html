@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Risk Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mini.css/3.0.1/mini-default.min.css" />
+    <style>
+      body { padding: 24px; }
+      .chip { display:inline-block; margin:4px; padding:8px 12px; border-radius:16px; background:#f1f5f9; cursor:pointer; }
+      .answer { white-space:pre-wrap; background:#fff; padding:12px; border-radius:6px; border:1px solid #e2e8f0; }
+    </style>
+  </head>
+  <body>
+    <section>
+      <h1>AI Risk Assistant</h1>
+      <p>Get personalized guidance on AI risks and compliance requirements for your projects</p>
+
+      <div style="margin-top:18px;">
+        <textarea id="query" rows="5" style="width:100%" placeholder="Describe your AI system, use case, or specific compliance question..."></textarea>
+        <button id="askBtn" style="margin-top:8px; width:100%; background:#6b9cff; color:white;">Get AI Risk Guidance</button>
+      </div>
+
+      <div id="examples" style="margin-top:16px">
+        <div class="chip" data-q="What AI risks should I consider for a customer recommendation system?">What AI risks should I consider for a customer recommendation system?</div>
+        <div class="chip" data-q="How do I ensure my ML model complies with EU AI Act?">How do I ensure my ML model complies with EU AI Act?</div>
+        <div class="chip" data-q="What documentation is required for high-risk AI systems?">What documentation is required for high-risk AI systems?</div>
+        <div class="chip" data-q="What are the GDPR requirements for AI training data?">What are the GDPR requirements for AI training data?</div>
+      </div>
+
+      <div id="result" style="margin-top:20px"></div>
+    </section>
+
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

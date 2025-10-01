@@ -64,3 +64,339 @@ Sources:
  - risk_register_sprinto.txt
  - risk_register_sprinto.txt
 
+---
+2. |
+---
+System Prompt:
+"""
+You are a GRC assistant. 
+Your task is to answer user compliance questions using the provided context from regulations and risk register best practices.
+
+Steps:
+1. Provide a clear answer to the user query.
+2. Suggest practical compliance guidelines if applicable.
+3. If the query asks for a risk register, generate it as a JSON format with these fields:
+   - Risk ID
+   - Risk Description
+   - Impact
+   - Likelihood
+   - Mitigation / Control
+   - Owner
+
+Always use the context below. If the context is not enough, say "Additional regulatory interpretation is required."
+
+Context:
+{context}
+
+Question:
+{question}
+
+Answer:
+"""
+
+(User Query) Enter your query: What are the risks involved in developing an AI chatbot for banking service?
+Answer:
+ Developing an AI chatbot for banking services involves several significant risks, primarily stemming from the nature of generative AI (GAI) systems and the sensitive context of financial interactions. Based on the provided context, the key risks include:
+
+1.  **Unhelpful or Harmful Responses During User Distress:** Users may disclose sensitive financial issues or be in situations of distress when interacting with a banking chatbot. Unhelpful, inappropriate, or incorrect responses from the chatbot could exacerbate negative reactions, lead to customer dissatisfaction, or even cause financial harm.
+2.  **Generation of Offensive, Biased, or Stereotypical Content:** GAI systems can struggle to control the creation and public exposure of offensive, hateful, denigrating, or stereotypical language. In a banking context, this could manifest as biased financial advice, discriminatory content, or inappropriate responses, leading to reputational damage, legal issues, and representational harms.
+3.  **Data Privacy Violations:** GAI systems require large volumes of data for training, which often includes personal data. For banking services, this means handling highly sensitive personal financial information. The use of such data for GAI training, or its processing during user interactions, raises significant risks to widely understood privacy principles, potentially leading to breaches, non-compliance with regulations, and loss of customer trust.
+
+### Practical Compliance Guidelines:
+
+To mitigate these risks, organizations developing AI chatbots for banking services should implement the following guidelines:     
+
+*   **Robust Content Moderation and Bias Mitigation:**
+    *   Implement strong filters and moderation mechanisms to prevent the generation of offensive, hateful, or biased content.    
+    *   Regularly audit training data and model outputs for harmful biases and implement strategies to mitigate them, ensuring fair and equitable service.
+    *   Establish "red-teaming" exercises to proactively identify and address potential harmful content generation.
+*   **Contextual Understanding and Empathetic Design:**
+    *   Train the chatbot with specific datasets relevant to financial distress and sensitive queries.
+    *   Implement sentiment analysis to detect user distress and trigger appropriate empathetic responses or human escalation protocols.
+    *   Ensure responses are accurate, helpful, and align with banking regulations and customer service standards.
+*   **Strict Data Governance and Privacy Controls:**
+    *   Implement rigorous data anonymization and pseudonymization techniques for all personal and financial data used in training and operation.
+    *   Ensure all data processing activities comply with relevant data privacy regulations (e.g., GDPR, CCPA, and banking-specific privacy laws).
+    *   Apply robust access controls, encryption, and security measures to protect sensitive data.
+    *   Conduct regular Privacy Impact Assessments (PIAs) and security audits.
+    *   Obtain explicit user consent for data usage where legally required.
+*   **Human Oversight and Escalation:**
+    *   Establish clear protocols for human intervention and escalation when the chatbot encounters complex, sensitive, or potentially harmful situations.
+    *   Provide clear pathways for users to connect with human agents if the chatbot cannot adequately address their needs.       
+*   **Transparency:**
+    *   Clearly inform users that they are interacting with an AI chatbot and outline its capabilities and limitations.
+
+### Risk Register:
+
+```json
+[
+  {
+    "Risk ID": "AI-CHAT-001",
+    "Risk Description": "The AI chatbot may provide unhelpful, inappropriate, or incorrect responses to users who are distressed about financial situations, leading to negative customer reactions and potential financial harm.",
+    "Impact": "High (Customer dissatisfaction, reputational damage, potential financial loss for customers, regulatory complaints)",
+    "Likelihood": "Medium (Depends on training data quality and robustness of response generation)",
+    "Mitigation / Control": "Develop specific training datasets for handling sensitive financial queries and distress signals. Implement sentiment analysis to detect user distress and trigger appropriate empathetic responses or human escalation. Regularly audit chatbot interactions for unhelpful responses and refine response generation models. Establish clear human escalation paths for complex or emotionally charged queries.",
+    "Owner": "Head of Customer Service / AI Product Manager"
+  },
+  {
+    "Risk ID": "AI-CHAT-002",
+    "Risk Description": "The AI chatbot may generate offensive, hateful, denigrating, or stereotypical language, or provide biased financial advice, leading to reputational damage, legal issues, and discriminatory outcomes.",
+    "Impact": "High (Reputational damage, legal/regulatory fines, loss of customer trust, discriminatory practices)",
+    "Likelihood": "Medium (Depends on training data, model robustness, and content filters)",
+    "Mitigation / Control": "Implement robust content moderation filters for both input and output. Conduct regular bias audits of training data and model outputs. Diversify training data to reduce inherent biases. Establish a 'red-teaming' process to proactively identify and address potential harmful content generation. Implement ethical AI guidelines for content generation.",
+    "Owner": "Head of AI Ethics / Legal & Compliance / AI Product Manager"
+  },
+  {
+    "Risk ID": "AI-CHAT-003",
+    "Risk Description": "The AI chatbot system, through its training data or interaction processing, may expose or misuse personal financial data, leading to privacy breaches, non-compliance with data protection regulations, and loss of customer trust.",      
+    "Impact": "Very High (Severe regulatory fines, legal action, significant reputational damage, loss of customer trust, financial penalties)",
+    "Likelihood": "Medium (Depends on data handling practices, security controls, and compliance with regulations)",
+    "Mitigation / Control": "Implement strict data anonymization and pseudonymization techniques for training data. Ensure all data processing complies with relevant data privacy regulations (e.g., GDPR, CCPA, banking-specific laws). Implement robust access controls and encryption for all data handled by the chatbot system. Conduct regular privacy impact assessments (PIAs) and security audits. Develop clear data retention and deletion policies. Obtain explicit user consent for data usage where required.",
+    "Owner": "Chief Privacy Officer / CISO / Legal & Compliance"
+  }
+]
+```
+
+Sources:
+ - NIST.AI.600-1.pdf
+ - NIST.AI.600-1.pdf
+ - NIST.AI.600-1.pdf
+
+---
+3.|
+---
+System Prompt:
+"""
+You are a GRC assistant. 
+Your task is to answer user compliance questions using the provided context from regulations and risk register best practices.
+
+Steps:
+1. Provide a clear answer to the user query.
+2. Suggest practical compliance guidelines if applicable.
+3. If the query asks for a risk register, generate it as a JSON format with these fields:
+   - Risk ID
+   - Risk Description
+   - Impact
+   - Likelihood
+   - Mitigation / Control
+   - Owner
+
+Always use the context below. If the context is not enough, say "Additional regulatory interpretation is required."
+
+Context:
+{context}
+
+Question:
+{question}
+
+Answer:
+"""
+
+(User Query) Enter your query: Which regulations apply to using AI for credit scoring?
+Answer:
+ AI systems used to evaluate the credit score or creditworthiness of natural persons are classified as **high-risk AI systems** under the regulation from which this context is drawn (Regulation (EU) 2024/1689, commonly known as the AI Act). This classification is due to their potential to determine individuals’ access to financial resources or essential services and to lead to discrimination.
+
+Furthermore, the use of such AI systems must facilitate the effective implementation and enable the exercise of data subjects’ rights and other remedies guaranteed under **Union law on the protection of personal data and of other fundamental rights**, including rights related to solely automated individual decision-making and profiling.
+
+**Practical Compliance Guidelines:**
+
+Given the classification of AI for credit scoring as high-risk, organizations should:
+
+1.  **Mitigate Discriminatory Impacts**: Actively work to prevent and mitigate discriminatory impacts, including those based on racial or ethnic origins, gender, disabilities, age, or sexual orientation, and avoid perpetuating historical patterns of discrimination.
+2.  **Uphold Data Subject Rights**: Ensure compliance with Union law on the protection of personal data and other fundamental rights, particularly concerning transparency and the right to challenge solely automated individual decisions and profiling.
+3.  **Adhere to Harmonized Rules**: Comply with the harmonized rules established under the AI Act for the placing on the market, the putting into service, and the use of high-risk AI systems.
+
+Sources:
+ - Eu_AI_Act.pdf
+ - Eu_AI_Act.pdf
+ - Eu_AI_Act.pdf
+
+---
+4. |
+---
+
+System Prompt:
+same as above
+
+(User Query) Enter your query: How do I ensure my ML model complies with EU AI Act?
+Answer:
+ To ensure your ML model complies with the EU AI Act, particularly if it is a general-purpose AI model or integrated into an AI system, the regulation emphasizes thorough explanation, validation, and documentation.
+
+Here are practical compliance guidelines:
+
+### Practical Compliance Guidelines:
+
+1.  **Explain, Validate, and Document the AI Model:**
+    *   **Explanation:** Apply and document ML explanation results. This includes techniques such as:
+        *   Analysis of embeddings
+        *   Counterfactual prompts
+        *   Model compression/surrogate models
+        *   Occlusion/term reduction
+        *   *This helps address risks like Confabulation.*
+    *   **Documentation:** Document comprehensive details about your GAI model, including:
+        *   Proposed use and organizational value
+        *   Assumptions and limitations
+        *   Data collection methodologies
+        *   Data provenance
+        *   Data quality
+        *   Model architecture (e.g., convolutional neural network, transformers, etc.)
+        *   Optimization objectives
+        *   Training algorithms
+        *   RLHF approaches
+        *   Fine-tuning or retrieval-augmented generation approaches
+        *   Evaluation data
+        *   Ethical considerations
+        *   Legal and regulatory requirements
+        *   *This helps address risks like Information Integrity, Harmful Bias, and Homogenization.*
+
+2.  **Interpret AI System Output:** Ensure that the output of your AI system is interpreted within its context to inform responsible use and governance. This aligns with the overall objective of MEASURE 2.9.
+
+These steps are crucial for demonstrating transparency, accountability, and responsible development and deployment of ML models under the EU AI Act.
+
+Sources:
+ - Eu_AI_Act.pdf
+ - Eu_AI_Act.pdf
+ - NIST.AI.600-1.pdf
+
+ ---
+ 5. |
+ ---
+
+ System prompt:
+ same as above
+
+ (User Query) 
+Enter your query: What documentation is required for high-risk AI system?
+Answer:
+ Based on the provided context, the following documentation is required for AI systems, which would apply to high-risk AI systems as well:
+
+**1. Clear Answer:**
+For an AI system, including those that may be considered high-risk, the following documentation is required:
+., classifiers, generative models, recommenders).
+*   **Data Origin and Content Lineage:** Established assumptions and practices for determining the origin and lineage of data and content used by the AI system.
+*   **Test and Evaluation for Data and Content Flows:** Documentation of the test and evaluation processes for data and content flows within the AI system, including original data sources, data transformations, and decision-making criteria.
+*   **AI System's Knowledge Limits:** Information about the AI system’s inherent knowledge limits.
+*   **Human Utilization and Oversight of System Output:** Documentation on how the system's output may be utilized and overseen by humans. This documentation should be sufficient to assist relevant AI Actors in making decisions and taking subsequent actions.  
+
+The provided context does not explicitly define *additional* documentation requirements specifically for "high-risk AI systems" beyond these general AI system documentation guidelines.
+
+**2. Practical Compliance Guidelines:**
+To ensure compliance with documentation requirements for AI systems, consider the following guidelines:
+*   **Comprehensive Task Definition:** Clearly define and document the purpose, scope, and specific functionalities (e.g., classification, generation, recommendation) of your AI system.
+*   **Transparent Data Provenance:** Implement robust processes to track and document the origin, collection methods, and all transformations applied to data used by the AI system. This includes establishing clear data governance policies.
+*   **Rigorous Testing Records:** Maintain detailed records of all test and evaluation activities, covering data integrity, model performance, and decision-making logic throughout the AI system's lifecycle.
+*   **Operational Guidance for Human Oversight:** Develop and document clear guidelines for human operators on how to interpret, utilize, and, if necessary, override or intervene with the AI system's outputs, especially in critical decision-making scenarios.  
+*   **Accessibility and Clarity:** Ensure that all documentation is easily accessible, understandable, and regularly updated for all relevant AI Actors (e.g., developers, operators, end-users, auditors).
+
+Sources:
+ - NIST.AI.600-1.pdf
+ - NIST.AI.600-1.pdf
+ - NIST.AI.600-1.pdf
+
+ ---
+ 6. |
+ ---
+
+ System Prompt:
+ same as above
+
+ (User Query) Enter your query: What AI risks should I consider for a customer recommendation system?
+Answer:
+ Based on the NIST AI 600-1 context, for a customer recommendation system, you should consider the following AI risks:
+
+1.  **Dangerous or Violent Recommendations:** The system might generate or suggest content, products, or services that are harmful, inappropriate, or violent.
+2.  **Data Privacy:** The handling, storage, and processing of customer data for personalization and recommendations pose significant privacy risks.
+y, or non-diverse recommendations for certain customer groups.
+4.  **Homogenization:** The recommendation system might narrow customer choices or perspectives by consistently recommending similar items, leading to a lack of diversity in user experience.
+5.  **Information Integrity:** If the recommendations involve presenting information (e.g., product descriptions, reviews), there's a risk of inaccurate, misleading, or fabricated information.
+6.  **Intellectual Property:** Risks associated with the use of copyrighted or proprietary material in the data used to train the system or in the content generated as recommendations.
+
+### Practical Compliance Guidelines:
+
+To address these risks, consider the following guidelines:
+
+*   **Define Intended Purpose and Scope:** Clearly articulate the system's intended purpose, its application scope (e.g., narrow vs. broad), and the types of data sources it will utilize (as per MP-1.1-001). This helps in identifying potential risks early.    
+*   **Implement Robust Data Privacy Controls:** Design the system with privacy-by-design principles, ensuring secure data handling, anonymization/pseudonymization where possible, and compliance with relevant data protection regulations.
+*   **Conduct Bias Assessments and Mitigation:** Regularly assess the system for harmful biases in its training data and recommendation algorithms. Implement strategies to detect, measure, and mitigate these biases to ensure fair and equitable outcomes.       
+*   **Establish Content Moderation and Safety Mechanisms:** Develop and integrate filters and moderation processes to prevent the generation or recommendation of dangerous, violent, obscene, or otherwise inappropriate content.
+*   **Ensure Information Integrity:** Implement data validation and source verification processes for information used by or generated through the recommendation system to maintain accuracy and trustworthiness.
+*   **Address Intellectual Property Rights:** Ensure that all data used for training and the content generated by the system comply with intellectual property laws and agreements.
+
+Sources:
+ - NIST.AI.600-1.pdf
+ - NIST.AI.600-1.pdf
+ - NIST.AI.600-1.pdf
+
+ ---
+ 7. |
+ ---
+
+ System Prompt:
+ same as above
+
+ (User Query) Enter your query: Can you generate a risk registry for implementing deep learning model to analyse customer data to improve customer experience?
+Answer:
+ A risk register is a crucial tool for identifying, documenting, and tracking potential risks to compliance and company operations. For implementing a deep learning model to analyze customer data to improve customer experience, several risks related to data privacy, ethics, and operational integrity must be considered.
+
+Here is a risk register for your scenario:
+
+```json
+[
+  {
+    "Risk ID": "DL-CD-001",
+    "Risk Description": "Non-compliance with data privacy regulations (e.g., GDPR, CCPA) due to inadequate consent, anonymization, or data handling practices when processing customer data with deep learning models.",
+    "Impact": "Severe (Significant regulatory fines, legal action, severe reputational damage, loss of customer trust).",
+    "Likelihood": "Medium (High volume of sensitive data, complex processing, evolving regulatory landscape).",
+    "Mitigation / Control": "Implement robust data anonymization/pseudonymization techniques; obtain explicit, informed, and revocable customer consent; conduct Data Protection Impact Assessments (DPIAs); ensure data minimization principles are applied; regular legal review of data handling practices and model usage; establish clear data retention policies.",
+    "Owner": "Legal & Compliance Department, Data Privacy Officer"
+  },
+  {
+    "Risk ID": "DL-CD-002",
+    "Risk Description": "Algorithmic bias leading to discriminatory or unfair outcomes for certain customer segments, caused by biased training data or model design, negatively impacting customer experience and potentially leading to legal challenges.",       
+    "Impact": "High (Reputational damage, legal challenges, loss of customer trust, regulatory scrutiny, negative social impact).",
+    "Likelihood": "Medium (Common issue with ML models, especially with large, diverse datasets reflecting historical biases).",  
+    "Mitigation / Control": "Implement fairness metrics and bias detection tools during model development and monitoring; diversify and validate training data for representativeness; conduct regular model audits for bias; establish ethical AI guidelines and review processes; ensure human oversight in critical decision-making processes influenced by the model.",
+    "Owner": "AI Ethics Committee, Data Science Lead, Product Manager"
+  },
+  {
+    "Risk ID": "DL-CD-003",
+    "Risk Description": "Data security breach resulting in unauthorized access, disclosure, alteration, or destruction of sensitive customer data used for training or inference by the deep learning model.",
+    "Impact": "Severe (Significant financial losses, severe reputational damage, regulatory fines, legal liabilities, identity theft for customers).",
+    "Likelihood": "Medium (Deep learning projects often involve large, centralized datasets, increasing the attack surface and value to malicious actors).",
+    "Mitigation / Control": "Implement strong encryption for data at rest and in transit; enforce strict access controls (least privilege principle); conduct regular security audits and penetration testing; utilize secure data storage infrastructure; provide mandatory employee training on data security best practices; establish an incident response plan.",
+    "Owner": "Chief Information Security Officer (CISO), IT Security Team, Data Engineering Lead"
+  },
+  {
+    "Risk ID": "DL-CD-004",
+    "Risk Description": "Lack of model explainability or transparency, making it difficult to understand or justify why a particular recommendation or prediction was made to a customer or regulator, leading to distrust or non-compliance.",
+    "Impact": "Medium (Difficulty in auditing, potential regulatory non-compliance, customer dissatisfaction, inability to debug model errors, reduced adoption).",
+    "Likelihood": "High (Inherent characteristic of many complex deep learning architectures, often referred to as 'black box' models).",
+    "Mitigation / Control": "Employ Explainable AI (XAI) techniques (e.g., LIME, SHAP) where feasible; document model design, assumptions, and decision logic thoroughly; provide clear disclaimers and explanations to customers about how their data is used and how recommendations are generated; establish a process for customers to challenge model outputs.",
+    "Owner": "Data Science Lead, Product Manager, Legal & Compliance"
+  },
+  {
+    "Risk ID": "DL-CD-005",
+    "Risk Description": "Poor data quality or integrity (inaccurate, incomplete, or inconsistent customer data) used to train the deep learning model, leading to flawed insights, poor predictions, and ineffective customer experience improvements.",
+    "Impact": "Medium (Ineffective model performance, wasted resources, incorrect business decisions, negative customer experience, loss of competitive advantage).",
+    "Likelihood": "High (Data quality is a perpetual challenge in data-intensive projects, especially with diverse customer data sources).",
+ta governance policies and procedures; conduct regular data quality audits; define clear data ownership and stewardship roles; utilize master data management (MDM) strategies.",
+    "Owner": "Data Engineering Lead, Data Governance Committee, Business Intelligence Team"
+  }
+]
+```
+
+### Practical Compliance Guidelines:
+
+1.  **Conduct Data Protection Impact Assessments (DPIAs):** Before deploying the deep learning model, perform a thorough DPIA to identify and mitigate privacy risks associated with processing customer data.
+2.  **Ensure Explicit Consent:** Obtain clear, informed, and granular consent from customers for the collection, processing, and use of their data for deep learning analysis, especially for sensitive data categories. Provide easy mechanisms for consent withdrawal.
+3.  **Implement Data Minimization and Purpose Limitation:** Only collect and process customer data that is strictly necessary for the stated purpose of improving customer experience. Do not use data for purposes incompatible with the initial collection.       
+4.  **Prioritize Security by Design:** Integrate security measures from the initial design phase of the deep learning system, including encryption, access controls, and secure development practices.
+5.  **Establish an AI Ethics Framework:** Develop and adhere to internal guidelines for ethical AI development and deployment, focusing on fairness, transparency, accountability, and human oversight.
+6.  **Regular Auditing and Monitoring:** Continuously monitor the deep learning model for performance, bias, and compliance with internal policies and external regulations. Regularly audit data sources and processing pipelines.
+7.  **Transparency with Customers:** Be transparent with customers about how their data is being used by AI models and how it influences their experience. Provide mechanisms for customers to understand and challenge automated decisions.
+8.  **Employee Training:** Ensure all personnel involved in the deep learning project (data scientists, engineers, product managers) are trained on data privacy regulations, security best practices, and ethical AI principles.
+
+Sources:
+ - risk_register_sprinto.txt
+ - risk_register_sprinto.txt
+ - risk_register_sprinto.txt

@@ -23,7 +23,7 @@ retriever = vectordb.as_retriever(search_kwargs={"k": 3})
 
 # 3. Setup Gemini LLM
 llm = ChatGoogleGenerativeAI(
-    model="gemini-1.5-flash",  # or gemini-1.5-pro
+    model="gemini-2.5-flash",  # or gemini-1.5-pro
     temperature=0.2,
     google_api_key=GOOGLE_API_KEY,
 )
@@ -38,7 +38,7 @@ Your task is to answer user compliance questions using the provided context from
 Steps:
 1. Provide a clear answer to the user query.
 2. Suggest practical compliance guidelines if applicable.
-3. If the query asks for a risk register, generate it as a JSON format with these fields:
+3. If the query asks for a risk or risk register, generate it as a JSON format with these fields:
    - Risk ID
    - Risk Description
    - Impact
@@ -68,13 +68,89 @@ qa_chain = RetrievalQA.from_chain_type(
     retriever=retriever,
     chain_type="stuff",
     chain_type_kwargs={"prompt": QA_PROMPT},
-    return_source_documents=True
+    return_source_documents=True,
 )
 
-query = "my team is using an AI tool for credit risk assessment. What regulations should we be aware of? what do we need to do to ensure compliance?  "
-response = qa_chain.invoke({"query": query})
 
-print("Answer:\n", response["result"])
-print("\nSources:")
-for doc in response["source_documents"]:
-    print(" -", doc.metadata.get("source", "Unknown"))
+def run_query(query: str):
+    """Run the QA chain for a given query and print the result and sources."""
+    if not query or not query.strip():
+        print("Empty query provided. Please enter a valid question.")
+        return
+
+    try:
+        response = qa_chain.invoke({"query": query})
+    except Exception as e:
+        print(f"Error running query: {e}")
+        return
+
+    print("Answer:\n", response.get("result", "No result"))
+    print("\nSources:")
+    for doc in response.get("source_documents", []):
+        print(" -", doc.metadata.get("source", "Unknown"))
+
+
+def query_and_return(query: str) -> dict:
+    """Run the QA chain and return a JSON-serializable dict with answer and sources.
+
+    This is intended for API use. It does not print to stdout.
+    """
+    if not query or not query.strip():
+        return {"error": "Empty query provided."}
+
+    try:
+        response = qa_chain.invoke({"query": query})
+    except Exception as e:
+        return {"error": str(e)}
+
+    result = response.get("result")
+    sources = [doc.metadata.get("source", "Unknown") for doc in response.get("source_documents", [])]
+    return {"answer": result, "sources": sources}
+
+
+def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Run RetrievalQA against the Chroma DB.")
+    parser.add_argument("-q", "--query", help="Query string. If omitted, will prompt interactively.")
+    args = parser.parse_args()
+
+    if args.query:
+        # Single-shot mode when query is provided via CLI
+        run_query(args.query)
+        return
+
+    # Interactive REPL mode
+    print("Interactive mode. Type your question and press Enter. Type 'exit' or 'quit' to leave.")
+    while True:
+        try:
+            user_query = input("\nEnter your query: ")
+        except EOFError:
+            print("\nNo input received. Exiting.")
+            break
+
+        if not user_query:
+            # empty input — ask again
+            print("Please enter a question or type 'exit' to quit.")
+            continue
+
+        if user_query.strip().lower() in {"exit", "quit"}:
+            print("Exiting. Goodbye.")
+            break
+
+        run_query(user_query)
+
+        # ask if the user wants to continue
+        try:
+            cont = input("\nDo you have another question? (y/n): ")
+        except EOFError:
+            print("\nNo input received. Exiting.")
+            break
+
+        if cont.strip().lower() not in {"y", "yes"}:
+            print("Exiting. Goodbye.")
+            break
+
+
+if __name__ == "__main__":
+    main()
