@@ -1,4 +1,4 @@
-AI Risk Assistant
+AI Risk Advisor
 
 A small prototype that answers governance, risk, and compliance (GRC) questions using a local Chroma vector store and a language model, plus a minimal frontend to interact with it.
 
